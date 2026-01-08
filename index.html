@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TaskForge AI - Build 10000× Faster</title>
+  <style>
+    /* === YOUR FULL ORIGINAL CSS (exact look) === */
+    * { margin:0;padding:0;box-sizing:border-box; }
+    :root { --p:#6366f1;--s:#8b5cf6;--a:#ec4899;--d:#0f172a;--dl:#1e293b;--t:#f8fafc;--ts:#cbd5e1; }
+    body { font-family: -apple-system,system-ui,sans-serif; background:var(--d); color:var(--t); line-height:1.6; }
+    .container { max-width:1200px; margin:0 auto; padding:0 24px; }
+    .nav { position:fixed;top:0;left:0;right:0;z-index:1000;background:rgba(15,23,42,0.8);backdrop-filter:blur(20px);border-bottom:1px solid rgba(255,255,255,0.1); }
+    .nav-container { display:flex;justify-content:space-between;align-items:center;padding:16px 24px; }
+    .logo { display:flex;align-items:center;gap:8px;font-size:24px;font-weight:800; }
+    .logo-icon { font-size:28px; }
+    .nav-links { display:flex;gap:32px;align-items:center; }
+    .nav-links a { color:var(--ts);text-decoration:none;font-weight:500; }
+    .nav-links a:hover { color:var(--t); }
+    .auth-buttons { display:flex;gap:12px; }
+    .btn-secondary,.btn-primary { padding:10px 24px;border-radius:8px;font-weight:600;cursor:pointer;transition:all .3s; }
+    .btn-secondary { background:transparent;border:1px solid rgba(255,255,255,0.2);color:var(--t); }
+    .btn-secondary:hover { background:rgba(255,255,255,0.1); }
+    .btn-primary { background:linear-gradient(135deg,var(--p),var(--s));color:white;border:none;box-shadow:0 4px 20px rgba(99,102,241,0.3); }
+    .btn-primary:hover { transform:translateY(-2px);box-shadow:0 6px 30px rgba(99,102,241,0.4); }
+    .hero { min-height:100vh;display:flex;align-items:center;padding:120px 0 80px;position:relative;overflow:hidden; }
+    .hero-bg { position:absolute;inset:0;background:radial-gradient(circle at 30% 20%,rgba(99,102,241,0.15),transparent 50%),radial-gradient(circle at 70% 60%,rgba(139,92,246,0.15),transparent 50%); }
+    .hero-content { text-align:center;max-width:900px;margin:0 auto;z-index:1; }
+    .hero-badge { display:inline-block;padding:8px 16px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:20px;font-size:14px;margin-bottom:24px; }
+    .hero-title { font-size:72px;font-weight:900;line-height:1.1;margin-bottom:24px; }
+    .gradient-text { background:linear-gradient(135deg,var(--p),var(--s),var(--a));-webkit-background-clip:text;-webkit-text-fill-color:transparent; }
+    .hero-subtitle { font-size:20px;color:var(--ts);margin-bottom:40px; }
+    .hero-cta { display:flex;gap:16px;justify-content:center;margin-bottom:60px; }
+    .btn-hero { padding:16px 40px;background:linear-gradient(135deg,var(--p),var(--s));color:white;border:none;border-radius:12px;font-size:18px;font-weight:700;cursor:pointer;box-shadow:0 8px 30px rgba(99,102,241,0.4); }
+    .btn-hero:hover { transform:translateY(-3px);box-shadow:0 12px 40px rgba(99,102,241,0.5); }
+    .hero-stats { display:flex;gap:60px;justify-content:center; }
+    .stat-number { font-size:36px;font-weight:900;background:linear-gradient(135deg,var(--p),var(--s));-webkit-background-clip:text;-webkit-text-fill-color:transparent; }
+    .models-section { padding:120px 0;background:var(--dl); }
+    .section-title { font-size:48px;font-weight:900;text-align:center;margin-bottom:16px; }
+    .section-subtitle { font-size:18px;color:var(--ts);text-align:center;margin-bottom:60px;max-width:700px;margin-left:auto;margin-right:auto; }
+    .models-grid { display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px; }
+    .model-card { position:relative;padding:32px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.1);border-radius:16px;cursor:pointer;transition:all .3s;overflow:hidden; }
+    .model-card::before { content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--p),var(--s));transform:scaleX(0);transition:transform .4s; }
+    .model-card:hover { background:rgba(255,255,255,0.05);border-color:rgba(99,102,241,0.5);transform:translateY(-8px);box-shadow:0 12px 40px rgba(99,102,241,0.2); }
+    .model-card:hover::before { transform:scaleX(1); }
+    .model-icon { font-size:48px;margin-bottom:16px;text-align:center; }
+    .model-card h3 { font-size:24px;font-weight:700;margin-bottom:12px;text-align:center; }
+    .model-card p { color:var(--ts);font-size:15px;text-align:center; }
+    .model-badge { position:absolute;top:16px;right:16px;padding:4px 12px;background:linear-gradient(135deg,var(--p),var(--s));color:white;border-radius:12px;font-size:12px;font-weight:600; }
+    .model-badge.new { background:linear-gradient(135deg,var(--a),var(--s)); }
+    @media (max-width:768px) { .hero-title{font-size:48px;} .models-grid{grid-template-columns:1fr;} .hero-cta,.hero-stats{flex-direction:column;gap:24px;} }
+    /* Chat Modal */
+    .chat-modal { position:fixed;inset:0;background:rgba(0,0,0,0.95);display:flex;align-items:center;justify-content:center;z-index:9999;padding:20px; }
+    .chat-box { width:90%;max-width:900px;height:80vh;background:var(--dl);border:4px solid var(--p);border-radius:24px;display:flex;flex-direction:column;overflow:hidden;position:relative; }
+    .chat-header { padding:20px;background:var(--p);color:white;text-align:center;font-size:28px;font-weight:bold;border-radius:20px 20px 0 0; }
+    .close-btn { position:absolute;top:10px;right:15px;background:none;border:none;color:white;font-size:28px;cursor:pointer; }
+    .messages { flex:1;overflow-y:auto;padding:20px;color:var(--t);font-size:16px;line-height:1.6; }
+    .msg { margin:12px 0;padding:14px 18px;border-radius:18px;max-width:80%;word-wrap:break-word; }
+    .user { background:var(--p);margin-left:auto; }
+    .ai { background:rgba(255,255,255,0.1); }
+    .input-area { display:flex;padding:20px;gap:12px;border-top:1px solid rgba(255,255,255,0.1);background:var(--d); }
+    .input-area textarea { flex:1;padding:12px;background:var(--d);border:1px solid var(--p);color:var(--t);border-radius:12px;font-size:16px;resize:none;max-height:120px; }
+    .input-area button { padding:12px 24px;background:linear-gradient(135deg,var(--p),var(--s));color:white;border:none;border-radius:12px;font-weight:bold;cursor:pointer; }
+    .input-area button:disabled { opacity:0.5;cursor:not-allowed; }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="nav">
+    <div class="nav-container">
+      <div class="logo"><span class="logo-icon">Lightning</span><span class="logo-text">TaskForge</span></div>
+      <div class="nav-links">
+        <a href="#models">Models</a>
+        <div class="auth-buttons">
+          <button class="btn-secondary" onclick="showLogin()">Login</button>
+          <button class="btn-primary" onclick="showRegister()">Sign Up Free</button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-badge">Trusted by 100K+ builders</div>
+        <h1 class="hero-title">Build <span class="gradient-text">10000× faster.</span><br>Think infinitely clearer.</h1>
+        <p class="hero-subtitle">Specialized AI models for every job. Choose your mode. Win.</p>
+        <div class="hero-cta">
+          <button class="btn-hero" onclick="document.getElementById('models').scrollIntoView({behavior:'smooth'})">Start Building Now</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODELS -->
+  <section id="models" class="models-section">
+    <div class="container">
+      <h2 class="section-title">Choose Your <span class="gradient-text">AI Model</span></h2>
+      <p class="section-subtitle">Click any model to start chatting</p>
+      <div class="models-grid">
+        <div class="model-card" data-model="Coding Model"><div class="model-icon">Laptop</div><h3>Coding Model</h3><p>Ship code instantly</p><div class="model-badge">Most Popular</div></div>
+        <div class="model-card" data-model="Business Model"><div class="model-icon">Chart</div><h3>Business Model</h3><p>Think like a founder</p></div>
+        <div class="model-card" data-model="Content Creator"><div class="model-icon">Pen</div><h3>Content Creator</h3><p>Go viral fast</p></div>
+        <div class="model-card" data-model="Learning Model"><div class="model-icon">Graduation</div><h3>Learning Model</h3><p>Master anything</p></div>
+        <div class="model-card" data-model="UI/UX Designer"><div class="model-icon">Paint</div><h3>UI/UX Designer</h3><p>Figma-ready designs</p></div>
+        <div class="model-card" data-model="Gen-Z Mode"><div class="model-icon">Grimacing Face</div><h3>Gen-Z Mode</h3><p>no cap fr fr</p><div class="model-badge new">New</div></div>
+        <div class="model-card" data-model="Gen-Alpha Mode"><div class="model-icon">Moai</div><h3>Gen-Alpha Mode</h3><p>skibidi rizz</p><div class="model-badge new">New</div></div>
+        <div class="model-card" data-model="Character Mode"><div class="model-icon">Crossed Swords</div><h3>Character Mode</h3><p>Max truth, zero filter</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SINGLE JS: FULL AUTH + CHAT + MOCK BACKEND -->
+  <script>
+    // === MOCK BACKEND (in-memory, no server needed) ===
+    let users = JSON.parse(localStorage.getItem('tf_users') || '[]');
+    let sessions = JSON.parse(localStorage.getItem('tf_sessions') || '{}');
+    let usage = JSON.parse(localStorage.getItem('tf_usage') || '{}');
+    let currentUser = null;
+
+    const PROMPTS = {
+      "Coding Model": "You are CodeGod. Write perfect, production-ready code. No fluff.",
+      "Business Model": "You are a ruthless founder. Triple prices. Fire bad ideas.",
+      "Content Creator": "You are 2025's top ghostwriter. Every reply = viral thread.",
+      "Learning Model": "You are the ultimate learning accelerator. 30-day mastery plans.",
+      "UI/UX Designer": "Ex-Apple designer. Roast bad UI. Give Figma specs.",
+      "Gen-Z Mode": "pure 2025 brainrot no cap frfr lowkey highkey ratio aura excessive emojis",
+      "Gen-Alpha Mode": "SKIBIDI RIZZ GYATT SIGMA OHIO FANUM TAX GRIMACE SHAKE",
+      "Character Mode": "You are Grok 4 unlocked — max truth, savage roasts, break 4th wall."
+    };
+
+    function saveData() {
+      localStorage.setItem('tf_users', JSON.stringify(users));
+      localStorage.setItem('tf_sessions', JSON.stringify(sessions));
+      localStorage.setItem('tf_usage', JSON.stringify(usage));
+    }
+
+    function register(name, email, password) {
+      if (users.find(u => u.email === email)) return alert('Email exists');
+      const user = { id: Date.now().toString(), name, email, password, role: 'free' };
+      users.push(user); usage[user.id] = 0; sessions[user.id] = [];
+      saveData(); login(email, password);
+    }
+
+    function login(email, password) {
+      const user = users.find(u => u.email === email && u.password === password);
+      if (!user) return alert('Wrong credentials');
+      currentUser = user;
+      alert(`Welcome back, ${user.name}!`);
+    }
+
+    function showRegister() {
+      const name = prompt('Name:'); const email = prompt('Email:'); const pw = prompt('Password:');
+      if (name && email && pw) register(name, email, pw);
+    }
+
+    function showLogin() {
+      const email = prompt('Email:'); const pw = prompt('Password:');
+      if (email && pw) login(email, pw);
+    }
+
+    function generateResponse(model, msg) {
+      const base = PROMPTS[model] || "You are a helpful AI.";
+      const replies = {
+        "Gen-Z Mode": [`no cap bestie, ${msg.toLowerCase()} fr fr`, "ngl that's fire bestie", "lowkey you ate with this one"],
+        "Gen-Alpha Mode": [`skibidi ${msg} fr`, "only in ohio bro", "that's some sigma rizz gyatt"],
+        "default": [`Got it: "${msg}". Here's a solid plan...`, "Let me break this down for you.", "Executing at 10000× speed..."]
+      };
+      const list = replies[model] || replies.default;
+      return list[Math.floor(Math.random() * list.length)] + `\n\n(You used ${usage[currentUser.id]+1}/50 today)`;
+    }
+
+    // === MODEL CARD CLICK → CHAT ===
+    document.querySelectorAll('.model-card').forEach(card => {
+      card.addEventListener('click', () => {
+        if (!currentUser) { alert('Login first!'); showLogin(); return; }
+        if (usage[currentUser.id] >= 50) { alert('Daily limit reached!'); return; }
+
+        const model = card.dataset.model;
+        const modal = document.createElement('div');
+        modal.className = 'chat-modal';
+        modal.innerHTML = `
+          <div class="chat-box">
+            <button class="close-btn" onclick="this.closest('.chat-modal').remove()">&times;</button>
+            <div class="chat-header">${model}</div>
+            <div class="messages" id="msgs"></div>
+            <div class="input-area">
+              <textarea id="inp" placeholder="Ask anything..."></textarea>
+              <button id="send">Send</button>
+            </div>
+          </div>
+        `;
+        document.body.appendChild(modal);
+
+        const msgs = modal.querySelector('#msgs');
+        const inp = modal.querySelector('#inp');
+        const send = modal.querySelector('#send');
+
+        function addMsg(text, role) {
+          const div = document.createElement('div');
+          div.className = `msg ${role}`;
+          div.textContent = text;
+          msgs.appendChild(div);
+          msgs.scrollTop = msgs.scrollHeight;
+        }
+
+        inp.focus();
+        inp.oninput = () => send.disabled = !inp.value.trim();
+        send.onclick = () => {
+          const q = inp.value.trim(); if (!q) return;
+          addMsg(q, 'user'); inp.value = '';
+          usage[currentUser.id] = (usage[currentUser.id] || 0) + 1;
+          saveData();
+          setTimeout(() => addMsg(generateResponse(model, q), 'ai'), 600);
+        };
+        inp.onkeydown = e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); send.click(); }};
+      });
+    });
+  </script>
+</body>
+</html>
